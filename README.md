@@ -15,7 +15,7 @@ Currently bridge for following methods from Android SDK have been itplemented:
 1. **Clone the repository**
 
    ```sh
-   git clone https://github.com/metaplex-foundation/js-react-native
+   git clone https://github.com/trezoaplex-foundation/js-react-native
    ```
 
 2. **Import Trezoaplex Class from Trezoaplex.js**
