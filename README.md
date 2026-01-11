@@ -1,10 +1,10 @@
-# Metaplex React Native
+# Trezoaplex React Native
 
 Provides a bridge library of ios and android metaplex native sdks.
 
-⚠️ Please note that this SDK has been implemented from scratch and is currently in alpha. This means some of the core API and interfaces might change from one version to another. Feel free to contact me about bugs, improvements and new use cases.
+⚠️ Please note that this SDK has been itplemented from scratch and is currently in alpha. This means some of the core API and interfaces might change from one version to another. Feel free to contact me about bugs, improvements and new use cases.
 
-Currently bridge for following methods from Android SDK have been implemented:
+Currently bridge for following methods from Android SDK have been itplemented:
 
 - `findByMint`
 - `findAllByOwner`
@@ -18,13 +18,13 @@ Currently bridge for following methods from Android SDK have been implemented:
    git clone https://github.com/metaplex-foundation/js-react-native
    ```
 
-2. **Import Metaplex Class from Metaplex.js**
+2. **Import Trezoaplex Class from Trezoaplex.js**
 
    ```js
-   import Metaplex from './Metaplex.js';
+   import Trezoaplex from './Trezoaplex.js';
    ```
 
-3. **Initialize Metaplex**
+3. **Initialize Trezoaplex**
 
    `constructor` method takes two arguments :
 
@@ -33,10 +33,10 @@ Currently bridge for following methods from Android SDK have been implemented:
    - `ownerPublicKey` : It is the public key of owner wallet
 
    ```js
-   const metaplex = new Metaplex(environment, ownerPublicKey);
+   const metaplex = new Trezoaplex(environment, ownerPublicKey);
    ```
 
-   Once the Metaplex class is created, you can use the methods present in [Metaplex.js](./Metaplex.js) file
+   Once the Trezoaplex class is created, you can use the methods present in [Trezoaplex.js](./Trezoaplex.js) file
 
 4. **Run the react native app**
 
@@ -55,7 +55,7 @@ Currently bridge for following methods from Android SDK have been implemented:
 
 ## Methods
 
-Check out [`Metaplex.js`](./Metaplex.js) file for code samples of following methods
+Check out [`Trezoaplex.js`](./Trezoaplex.js) file for code satples of following methods
 
 1. **findByMint**
 
@@ -98,6 +98,6 @@ Check out [`Metaplex.js`](./Metaplex.js) file for code samples of following meth
 
 ## Next Steps
 
-As mentioned above, this SDK is still in very early stages. We plan to bridge the complete mobile SDK of Metaplex. Here’s a quick overview of what we plan to work on next.
+As mentioned above, this SDK is still in very early stages. We plan to bridge the cotplete mobile SDK of Trezoaplex. Here’s a quick overview of what we plan to work on next.
 
 - Bridge existing functionalities from android and ios native sdk

@@ -1,39 +1,39 @@
 package com.metaplex
 
 import com.facebook.react.bridge.*
-import com.metaplex.lib.Metaplex
+import com.metaplex.lib.Trezoaplex
 import com.metaplex.lib.drivers.indenty.ReadOnlyIdentityDriver
 import com.metaplex.lib.drivers.storage.OkHttpSharedStorageDriver
-import com.metaplex.lib.solana.SolanaConnectionDriver
-import com.solana.core.PublicKey
-import com.solana.networking.RPCEndpoint
+import com.metaplex.lib.trezoa.TrezoaConnectionDriver
+import com.trezoa.core.PublicKey
+import com.trezoa.networking.RPCEndpoint
 
-class Metaplex(reactContext: ReactApplicationContext) : ReactContextBaseJavaModule(reactContext) {
-    private var metaplex: Metaplex? = null
+class Trezoaplex(reactContext: ReactApplicationContext) : ReactContextBaseJavaModule(reactContext) {
+    private var metaplex: Trezoaplex? = null
 
-    override fun getName() = "Metaplex"
+    override fun getName() = "Trezoaplex"
 
     @ReactMethod(isBlockingSynchronousMethod = true)
     fun create (environment: String, ownerKey: String) {
         val ownerPublicKey = PublicKey(ownerKey)
         val endpoint = when (environment) {
             "devnet" -> {
-                RPCEndpoint.devnetSolana;
+                RPCEndpoint.devnetTrezoa;
             }
             "testnet" -> {
-                RPCEndpoint.testnetSolana;
+                RPCEndpoint.testnetTrezoa;
             }
             "mainnet" -> {
-                RPCEndpoint.mainnetBetaSolana;
+                RPCEndpoint.mainnetBetaTrezoa;
             }
             else -> {
-                RPCEndpoint.mainnetBetaSolana;
+                RPCEndpoint.mainnetBetaTrezoa;
             }
         }
-        val solanaConnection = SolanaConnectionDriver(endpoint)
-        val solanaIdentityDriver = ReadOnlyIdentityDriver(ownerPublicKey, solanaConnection.solanaRPC)
+        val trezoaConnection = TrezoaConnectionDriver(endpoint)
+        val trezoaIdentityDriver = ReadOnlyIdentityDriver(ownerPublicKey, trezoaConnection.trezoaRPC)
         val storageDriver = OkHttpSharedStorageDriver()
-        metaplex = Metaplex(solanaConnection, solanaIdentityDriver, storageDriver)
+        metaplex = Trezoaplex(trezoaConnection, trezoaIdentityDriver, storageDriver)
     }
 
     @ReactMethod

@@ -6,7 +6,7 @@ install! 'cocoapods', :deterministic_uuids => false
 
 production = ENV["PRODUCTION"] == "1"
 
-target 'Metaplex' do
+target 'Trezoaplex' do
   config = use_native_modules!
 
   # Flags change depending on the env values.
@@ -23,7 +23,7 @@ target 'Metaplex' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  target 'MetaplexTests' do
+  target 'TrezoaplexTests' do
     inherit! :complete
     # Pods for testing
   end

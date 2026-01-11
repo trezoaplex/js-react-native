@@ -13,5 +13,5 @@ class MyAppPackage() : ReactPackage {
 
     override fun createNativeModules(
             reactContext: ReactApplicationContext
-    ): MutableList<NativeModule> = listOf(Metaplex(reactContext)).toMutableList()
+    ): MutableList<NativeModule> = listOf(Trezoaplex(reactContext)).toMutableList()
 }

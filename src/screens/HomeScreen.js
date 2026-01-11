@@ -7,12 +7,12 @@ import {
   Image,
   ActivityIndicator,
 } from 'react-native';
-import Metaplex from '../../Metaplex';
+import Trezoaplex from '../../Trezoaplex';
 import logo from '../assets/logo.png';
 import NftCard from '../components/NftCard';
 
 const HomeScreen = () => {
-  const metaplex = new Metaplex(
+  const metaplex = new Trezoaplex(
     'devnet',
     'CN87nZuhnFdz74S9zn3bxCcd5ZxW55nwvgAv5C2Tz3K7',
   );

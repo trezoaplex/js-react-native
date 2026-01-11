@@ -1,17 +1,17 @@
 import {NativeModules} from 'react-native';
-const {Metaplex} = NativeModules;
+const {Trezoaplex} = NativeModules;
 
-class MetaplexBridge {
+class TrezoaplexBridge {
   constructor(environment, ownerPublicKey) {
     // environment -> devnet/mainnet/testnet | default -> mainnet
     // ownerPublicKey -> public key of owner wallet
-    Metaplex.create(environment, ownerPublicKey);
+    Trezoaplex.create(environment, ownerPublicKey);
   }
 
   findByMint(mintKey) {
     // finds nft for given mint key
     const promise = new Promise((resolve, reject) => {
-      Metaplex.findByMint(mintKey, (data, error) => {
+      Trezoaplex.findByMint(mintKey, (data, error) => {
         if (error) {
           reject(error);
         }
@@ -25,7 +25,7 @@ class MetaplexBridge {
   findAllByOwner(ownerPublicKey) {
     // find all nfts by a given owner public key
     const promise = new Promise((resolve, reject) => {
-      Metaplex.findAllByOwner(ownerPublicKey, (data, error) => {
+      Trezoaplex.findAllByOwner(ownerPublicKey, (data, error) => {
         if (error) {
           reject(error);
         }
@@ -39,7 +39,7 @@ class MetaplexBridge {
   metadata(mintKey) {
     // finds nft metadata for given mint key
     const promise = new Promise((resolve, reject) => {
-      Metaplex.metadata(mintKey, (data, error) => {
+      Trezoaplex.metadata(mintKey, (data, error) => {
         if (error) {
           reject(error);
         }
@@ -51,4 +51,4 @@ class MetaplexBridge {
   }
 }
 
-export default MetaplexBridge;
+export default TrezoaplexBridge;
