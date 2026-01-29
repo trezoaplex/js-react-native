@@ -12,7 +12,7 @@ import logo from '../assets/logo.png';
 import NftCard from '../components/NftCard';
 
 const HomeScreen = () => {
-  const metaplex = new Trezoaplex(
+  const trezoaplex = new Trezoaplex(
     'devnet',
     'CN87nZuhnFdz74S9zn3bxCcd5ZxW55nwvgAv5C2Tz3K7',
   );
@@ -21,7 +21,7 @@ const HomeScreen = () => {
 
   useEffect(() => {
     const execute = async () => {
-      await metaplex
+      await trezoaplex
         .findAllByOwner('CN87nZuhnFdz74S9zn3bxCcd5ZxW55nwvgAv5C2Tz3K7')
         .then(async data => {
           const newList = data
@@ -38,7 +38,7 @@ const HomeScreen = () => {
     execute();
   }, []);
 
-  const renderItem = ({item}) => <NftCard metaplex={metaplex} data={item} />;
+  const renderItem = ({item}) => <NftCard trezoaplex={trezoaplex} data={item} />;
 
   return (
     <SafeAreaView style={styles.container}>

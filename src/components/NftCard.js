@@ -1,12 +1,12 @@
 import React, {useEffect, useState} from 'react';
 import {View, Text, Image, ActivityIndicator, StyleSheet} from 'react-native';
 
-const NftCard = ({data, metaplex}) => {
+const NftCard = ({data, trezoaplex}) => {
   const [nftData, setNftData] = useState(null);
 
   useEffect(() => {
     const execute = async () => {
-      const metadata = await metaplex.metadata(data.mint);
+      const metadata = await trezoaplex.metadata(data.mint);
       setNftData({
         image: metadata.image,
         name: metadata.name,
@@ -14,7 +14,7 @@ const NftCard = ({data, metaplex}) => {
       });
     };
     execute();
-  }, [data, metaplex]);
+  }, [data, trezoaplex]);
 
   return (
     <View style={styles.card}>

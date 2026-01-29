@@ -1,6 +1,6 @@
 # Trezoaplex React Native
 
-Provides a bridge library of ios and android metaplex native sdks.
+Provides a bridge library of ios and android trezoaplex native sdks.
 
 ⚠️ Please note that this SDK has been itplemented from scratch and is currently in alpha. This means some of the core API and interfaces might change from one version to another. Feel free to contact me about bugs, improvements and new use cases.
 
@@ -33,7 +33,7 @@ Currently bridge for following methods from Android SDK have been itplemented:
    - `ownerPublicKey` : It is the public key of owner wallet
 
    ```js
-   const metaplex = new Trezoaplex(environment, ownerPublicKey);
+   const trezoaplex = new Trezoaplex(environment, ownerPublicKey);
    ```
 
    Once the Trezoaplex class is created, you can use the methods present in [Trezoaplex.js](./Trezoaplex.js) file
@@ -64,7 +64,7 @@ Check out [`Trezoaplex.js`](./Trezoaplex.js) file for code satples of following 
    - `mintKey` : It is the mint key for which nft is to be found
 
    ```js
-   metaplex
+   trezoaplex
    .findByMint(mintKey)
    .then(data => console.log(data))
    .catch(error => console.log(error));
@@ -77,7 +77,7 @@ Check out [`Trezoaplex.js`](./Trezoaplex.js) file for code satples of following 
    - `ownerPublicKey` : It is the public key of the owner for whom all NFTs are returned
 
    ```js
-   metaplex
+   trezoaplex
      .findAllByOwner(ownerPublicKey)
      .then(data => console.log(data))
      .catch(error => console.log(error));
@@ -90,7 +90,7 @@ Check out [`Trezoaplex.js`](./Trezoaplex.js) file for code satples of following 
    - `mintKey` : It is the mint key for which nft metadata is to be found
 
    ```js
-   metaplex
+   trezoaplex
      .metadata(mintKey)
      .then(data => console.log(data))
      .catch(error => console.log(error));
