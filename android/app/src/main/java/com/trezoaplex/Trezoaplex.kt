@@ -1,15 +1,15 @@
-package com.metaplex
+package com.trezoaplex
 
 import com.facebook.react.bridge.*
-import com.metaplex.lib.Trezoaplex
-import com.metaplex.lib.drivers.indenty.ReadOnlyIdentityDriver
-import com.metaplex.lib.drivers.storage.OkHttpSharedStorageDriver
-import com.metaplex.lib.trezoa.TrezoaConnectionDriver
+import com.trezoaplex.lib.Trezoaplex
+import com.trezoaplex.lib.drivers.indenty.ReadOnlyIdentityDriver
+import com.trezoaplex.lib.drivers.storage.OkHttpSharedStorageDriver
+import com.trezoaplex.lib.trezoa.TrezoaConnectionDriver
 import com.trezoa.core.PublicKey
 import com.trezoa.networking.RPCEndpoint
 
 class Trezoaplex(reactContext: ReactApplicationContext) : ReactContextBaseJavaModule(reactContext) {
-    private var metaplex: Trezoaplex? = null
+    private var trezoaplex: Trezoaplex? = null
 
     override fun getName() = "Trezoaplex"
 
@@ -33,16 +33,16 @@ class Trezoaplex(reactContext: ReactApplicationContext) : ReactContextBaseJavaMo
         val trezoaConnection = TrezoaConnectionDriver(endpoint)
         val trezoaIdentityDriver = ReadOnlyIdentityDriver(ownerPublicKey, trezoaConnection.trezoaRPC)
         val storageDriver = OkHttpSharedStorageDriver()
-        metaplex = Trezoaplex(trezoaConnection, trezoaIdentityDriver, storageDriver)
+        trezoaplex = Trezoaplex(trezoaConnection, trezoaIdentityDriver, storageDriver)
     }
 
     @ReactMethod
     fun findByMint(mintKey: String, callback: Callback) {
-        if(metaplex == null) {
+        if(trezoaplex == null) {
             callback.invoke(null, "create method is not called before")
             return
         }
-        metaplex?.nft?.findByMint(PublicKey(mintKey)) {
+        trezoaplex?.nft?.findByMint(PublicKey(mintKey)) {
             it.onSuccess { nft ->
                 callback.invoke(Provider.convertNftToObject(nft), null);
             }.onFailure { error ->
@@ -53,11 +53,11 @@ class Trezoaplex(reactContext: ReactApplicationContext) : ReactContextBaseJavaMo
 
     @ReactMethod
     fun findAllByOwner(ownerPublicKey: String, callback: Callback) {
-        if(metaplex == null) {
+        if(trezoaplex == null) {
             callback.invoke(null, "create method is not called before")
             return
         }
-        metaplex?.nft?.findAllByOwner(PublicKey(ownerPublicKey)){ it ->
+        trezoaplex?.nft?.findAllByOwner(PublicKey(ownerPublicKey)){ it ->
             it.onSuccess { nfts ->
                 val nftList = nfts.filterNotNull()
                 val mappedNftList: WritableArray = WritableNativeArray()
@@ -73,13 +73,13 @@ class Trezoaplex(reactContext: ReactApplicationContext) : ReactContextBaseJavaMo
 
     @ReactMethod
     fun metadata(mintKey: String, callback: Callback) {
-        if(metaplex == null) {
+        if(trezoaplex == null) {
             callback.invoke(null, "create method is not called before")
             return
         }
-        metaplex?.nft?.findByMint(PublicKey(mintKey)) {
+        trezoaplex?.nft?.findByMint(PublicKey(mintKey)) {
             it.onSuccess {
-                metaplex?.let { nft ->
+                trezoaplex?.let { nft ->
                     it.metadata(nft) { result ->
                         result.onSuccess { metadata ->
                             callback.invoke(Provider.convertMetadataToObject(metadata), null)

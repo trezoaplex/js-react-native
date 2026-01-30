@@ -1,4 +1,4 @@
-package com.metaplex.newarchitecture.components;
+package com.trezoaplex.newarchitecture.components;
 
 import com.facebook.jni.HybridData;
 import com.facebook.proguard.annotations.DoNotStrip;

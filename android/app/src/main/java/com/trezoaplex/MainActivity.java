@@ -1,4 +1,4 @@
-package com.metaplex;
+package com.trezoaplex;
 
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;

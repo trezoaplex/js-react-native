@@ -1,4 +1,4 @@
-package com.metaplex.newarchitecture.modules;
+package com.trezoaplex.newarchitecture.modules;
 
 import com.facebook.jni.HybridData;
 import com.facebook.react.ReactPackage;

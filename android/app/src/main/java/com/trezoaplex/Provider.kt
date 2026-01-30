@@ -1,10 +1,10 @@
-package com.metaplex
+package com.trezoaplex
 
 import com.facebook.react.bridge.WritableArray
 import com.facebook.react.bridge.WritableMap
 import com.facebook.react.bridge.WritableNativeArray
 import com.facebook.react.bridge.WritableNativeMap
-import com.metaplex.lib.modules.nfts.models.*
+import com.trezoaplex.lib.modules.nfts.models.*
 
 object Provider {
     fun convertNftToObject(
