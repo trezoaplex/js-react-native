@@ -44,11 +44,11 @@ Currently bridge for following methods from Android SDK have been itplemented:
 
    - Make sure android `emulator` is running with `android 12` (API 31)
 
-   - Open a terminal in the root of the project and run the metro bundler by using following command.
+   - Open a terminal in the root of the trezoa and run the metro bundler by using following command.
      ```sh
      npm run start
      ```
-   - Open another terminal in the root of the project and run the below command to run react-native app for android.
+   - Open another terminal in the root of the trezoa and run the below command to run react-native app for android.
      ```sh
      npm run android
      ```
